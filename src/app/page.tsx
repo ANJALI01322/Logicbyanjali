@@ -1,15 +1,55 @@
+"use client";
+
+import { useCallback, useState } from "react";
+
 import Container from "@/components/common/Container";
 import Navbar from "@/components/navigation/Navbar";
-import Hero from "@/features/hero/Hero";
+import Intro from "@/components/intro/Intro";
 
-export default function HomePage() {
+import Hero from "@/features/hero/Hero";
+import { About } from "@/features/about";
+import { TechStack } from "@/features/tech-stack";
+import { Projects } from "@/features/projects";
+import { Journey } from "@/features/journey";
+import { Contact } from "@/features/contact";
+import { Footer } from "@/components/footer";
+import { Certifications } from "@/features/certifications";
+
+
+export default function Home() {
+  const [showIntro, setShowIntro] = useState(true);
+
+  const handleIntroComplete = useCallback(() => {
+    setShowIntro(false);
+  }, []);
+
   return (
-    <main className="min-h-screen">
+    <>
+      {/* Opening Animation */}
+      {showIntro && <Intro onComplete={handleIntroComplete} />}
+
+      {/* Existing Portfolio */}
       <Navbar />
 
-      <Container>
-        <Hero />
-      </Container>
-    </main>
+      <main>
+        <Container>
+          <Hero />
+        </Container>
+        
+        <About />
+
+        <TechStack />
+
+        <Projects />
+
+        <Journey />
+
+        <Certifications />
+
+        <Contact />
+
+        <Footer />
+      </main>
+    </>
   );
 }
