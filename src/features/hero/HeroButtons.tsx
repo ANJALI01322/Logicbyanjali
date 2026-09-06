@@ -8,7 +8,7 @@ export default function HeroButtons() {
       </Button>
 
       <Button
-        href="/resume.pdf"
+        href="/Anjali_kumariResume(0).pdf"
         variant="secondary"
       >
         Download Resume

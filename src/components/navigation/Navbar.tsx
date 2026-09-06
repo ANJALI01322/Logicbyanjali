@@ -50,7 +50,7 @@ export default function Navbar() {
 
         {/* Desktop Resume */}
         <a
-          href="/resume.pdf"
+          href="/Anjali_kumariResume(0).pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="hidden rounded-xl border border-blue-500/50 px-5 py-2 text-sm font-medium text-blue-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-500 hover:text-white hover:shadow-lg hover:shadow-blue-500/20 md:block"
@@ -68,21 +68,18 @@ export default function Navbar() {
         >
           <div className="flex w-5 flex-col gap-1.5">
             <span
-              className={`h-px w-5 bg-current transition duration-300 ${
-                menuOpen ? "translate-y-2 rotate-45" : ""
-              }`}
+              className={`h-px w-5 bg-current transition duration-300 ${menuOpen ? "translate-y-2 rotate-45" : ""
+                }`}
             />
 
             <span
-              className={`h-px w-5 bg-current transition duration-300 ${
-                menuOpen ? "opacity-0" : ""
-              }`}
+              className={`h-px w-5 bg-current transition duration-300 ${menuOpen ? "opacity-0" : ""
+                }`}
             />
 
             <span
-              className={`h-px w-5 bg-current transition duration-300 ${
-                menuOpen ? "-translate-y-1.5 -rotate-45" : ""
-              }`}
+              className={`h-px w-5 bg-current transition duration-300 ${menuOpen ? "-translate-y-1.5 -rotate-45" : ""
+                }`}
             />
           </div>
         </button>
@@ -90,11 +87,10 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       <div
-        className={`overflow-hidden border-t border-white/10 bg-[#050816]/95 transition-all duration-300 md:hidden ${
-          menuOpen
+        className={`overflow-hidden border-t border-white/10 bg-[#050816]/95 transition-all duration-300 md:hidden ${menuOpen
             ? "max-h-[500px] opacity-100"
             : "max-h-0 opacity-0"
-        }`}
+          }`}
       >
         <nav className="mx-auto flex max-w-7xl flex-col px-6 py-5">
           {navItems.map((item) => (
