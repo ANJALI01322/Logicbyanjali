@@ -11,22 +11,22 @@ export default function Monogram({
         width: size,
         height: size,
       }}
-      className="group relative flex items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0B1120] transition-all duration-500 hover:border-blue-400/40"
+      className="group relative flex items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-500 hover:border-blue-400 hover:shadow-md dark:border-white/10 dark:bg-[#0B1120] dark:shadow-none dark:hover:border-blue-400/40"
     >
       {/* Glow */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-transparent to-cyan-400/10 opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/15 via-transparent to-indigo-500/10 opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
 
       {/* Border Glow */}
-      <div className="absolute inset-[1px] rounded-2xl border border-white/5" />
+      <div className="absolute inset-[1px] rounded-2xl border border-slate-100 dark:border-white/5" />
 
       {/* Letters */}
-      <div className="relative flex items-center">
-        <span className="text-[42%] font-black tracking-tight text-white">
+      <div className="relative flex items-center font-black">
+        <span className="text-[44%] tracking-tight text-slate-900 transition-colors duration-300 dark:text-white">
           A
         </span>
 
-        <span className="-ml-1 text-[42%] font-black tracking-tight text-blue-400">
-          S
+        <span className="-ml-0.5 text-[44%] tracking-tight text-blue-600 transition-colors duration-300 dark:text-blue-400">
+          K
         </span>
       </div>
     </div>
