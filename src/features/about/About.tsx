@@ -1,57 +1,105 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import FocusCard from "./FocusCard";
 import AchievementCard from "./AchievementCard";
-import { User } from "lucide-react";
+import { UserCheck, Globe, Clock, Terminal, Sparkles } from "lucide-react";
+import TiltCard from "@/components/ui/TiltCard";
 
 const focusAreas = [
-  "Full Stack Web Development",
-  "Data Structures & Algorithms",
-  "Scalable System Architecture",
-  "Cloud & DevOps on AWS",
+  "Full Stack Architecture (Next.js 16 / Node)",
+  "Data Structures & Algorithmic Problem Solving",
+  "AI & Autonomous Agent Workflows (LangGraph)",
+  "Cloud Deployment & Infrastructure (AWS / Vercel)",
 ];
 
 export default function About() {
+  const [localTime, setLocalTime] = useState("");
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      setLocalTime(
+        now.toLocaleTimeString("en-US", {
+          timeZone: "Asia/Kolkata",
+          hour12: true,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        })
+      );
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section
       id="about"
       className="relative mx-auto max-w-7xl px-6 py-32"
     >
+      {/* Background Soft Glow */}
+      <div className="pointer-events-none absolute left-10 top-24 -z-10 h-80 w-80 rounded-full bg-gradient-to-tr from-purple-500/10 to-indigo-500/10 blur-[150px]" />
+
       <div className="grid items-start gap-16 lg:grid-cols-2">
 
         {/* Left Side: Bio & Vision */}
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-blue-700 backdrop-blur-md dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400">
-            <User className="h-3 w-3" />
-            <span>About Me</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-slate-300 shadow-2xs backdrop-blur-md">
+            <UserCheck className="h-3.5 w-3.5 text-indigo-400" />
+            <span className="font-mono text-[11px]">[01] // ENGINEERING NARRATIVE</span>
           </div>
 
-          <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 transition-colors duration-300 sm:text-5xl dark:text-white">
+          <h2 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
             Engineering with{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-cyan-400">
+            <span className="bg-gradient-to-r from-indigo-400 via-purple-300 to-emerald-400 bg-clip-text text-transparent">
               curiosity.
             </span>
             <br />
-            Building with purpose.
+            Executing with intent.
           </h2>
 
-          <div className="mt-7 space-y-4 text-base leading-relaxed text-slate-600 transition-colors duration-300 sm:text-lg dark:text-gray-300">
+          <div className="mt-7 space-y-4 text-base leading-relaxed text-slate-300 sm:text-lg">
             <p>
-              I&apos;m <strong className="font-semibold text-slate-900 dark:text-white">Anjali Kumari</strong>, a Software Engineer dedicated to architecting scalable, resilient, and human-centric software. I specialize in turning complex operational workflows into intuitive digital products through clean, maintainable engineering.
+              I&apos;m <strong className="font-bold text-white">Anjali Kumari</strong>, a Software Engineer dedicated to designing scalable, reliable, and human-centric software. I specialize in turning complex product specifications into intuitive, high-throughput digital platforms through clean architecture and modern developer tooling.
             </p>
 
             <p>
-              I consistently sharpen my analytical fundamentals by practicing Data Structures & Algorithms, maintaining an active problem-solving streak on LeetCode. Whether optimizing database queries, building AI-driven agentic pipelines, or implementing reactive UIs, I prioritize code quality, performance, and reliability.
+              I place high value on foundational computer science principles. Whether optimizing database latency, building autonomous AI graph flows with LangGraph, or crafting seamless interactive user experiences, my approach is rooted in maintainability, performance benchmarks, and end-user empathy.
             </p>
+          </div>
+
+          {/* Timezone & Location Bento Pill */}
+          <div className="mt-8 grid grid-cols-2 gap-4">
+            <div className="rounded-2xl border border-white/10 bg-[#090D18]/90 p-4 backdrop-blur-xl">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                <Globe className="h-3.5 w-3.5 text-indigo-400" />
+                <span>Base Location</span>
+              </div>
+              <p className="mt-1 font-bold text-white">Jharkhand, India</p>
+              <span className="font-mono text-[10px] text-emerald-400">● Available Globally (Remote)</span>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-[#090D18]/90 p-4 backdrop-blur-xl">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                <Clock className="h-3.5 w-3.5 text-purple-400" />
+                <span>Local Time (IST)</span>
+              </div>
+              <p className="mt-1 font-mono font-bold text-white">{localTime || "15:40:00 PM"}</p>
+              <span className="font-mono text-[10px] text-slate-400">GMT +05:30</span>
+            </div>
           </div>
         </div>
 
         {/* Right Side: Focus Areas & LeetCode Card */}
         <div className="space-y-8">
           <div>
-            <h3 className="mb-5 text-xl font-bold tracking-tight text-slate-900 transition-colors duration-300 dark:text-white">
-              Primary Focus Areas
+            <h3 className="mb-4 text-xl font-black tracking-tight text-white">
+              Primary Competencies
             </h3>
 
-            <div className="grid gap-3.5 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               {focusAreas.map((item) => (
                 <FocusCard
                   key={item}
@@ -63,8 +111,8 @@ export default function About() {
 
           {/* Achievement Card */}
           <div>
-            <h3 className="mb-5 text-xl font-bold tracking-tight text-slate-900 transition-colors duration-300 dark:text-white">
-              Verified Problem Solving
+            <h3 className="mb-4 text-xl font-black tracking-tight text-white">
+              Proven Problem Solving
             </h3>
 
             <AchievementCard />

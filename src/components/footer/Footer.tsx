@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Mail } from "lucide-react";
+import { Logo } from "@/components/branding";
 
 export default function Footer() {
   return (
@@ -17,12 +18,12 @@ export default function Footer() {
           <div className="text-center md:text-left">
             <Link
               href="/"
-              className="text-xl font-bold tracking-tight text-slate-900 transition duration-300 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
+              className="inline-block transition duration-300 hover:opacity-90"
             >
-              Logic<span className="text-blue-600 dark:text-blue-400">By</span>Anjali
+              <Logo />
             </Link>
 
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-500 dark:text-gray-400">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-500 dark:text-gray-400">
               Building thoughtful, high-performance software with Next.js, AI, and scalable cloud engineering.
             </p>
           </div>

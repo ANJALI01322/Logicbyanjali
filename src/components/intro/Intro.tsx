@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import BrandIcon from "@/components/branding/BrandIcon";
 
 interface IntroProps {
   onComplete: () => void;
@@ -80,6 +81,20 @@ export default function Intro({ onComplete }: IntroProps) {
       />
 
       <div className="relative flex w-full max-w-xl flex-col items-center px-6">
+
+        {/* Brand Emblem */}
+        <div
+          className={`
+            mb-5 transition-all duration-700
+            ${
+              showContent
+                ? "translate-y-0 opacity-100 scale-100"
+                : "translate-y-4 opacity-0 scale-90"
+            }
+          `}
+        >
+          <BrandIcon size={68} />
+        </div>
 
         {/* Portfolio Label */}
         <div
