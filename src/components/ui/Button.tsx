@@ -22,8 +22,8 @@ export default function Button({
       rel={rel}
       className={`group relative inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${
         variant === "primary"
-          ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/25 hover:from-blue-500 hover:to-indigo-500 hover:shadow-xl hover:shadow-blue-500/35"
-          : "border border-slate-300 bg-white/80 text-slate-700 shadow-sm hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 dark:border-white/15 dark:bg-white/5 dark:text-gray-200 dark:hover:border-white/30 dark:hover:bg-white/10 dark:hover:text-white"
+          ? "bg-gradient-to-r from-[#781834] via-[#9E1B3E] to-[#92400E] text-white shadow-lg shadow-rose-950/40 hover:from-[#8C1D3D] hover:to-[#A14710] hover:shadow-amber-600/30 border border-amber-400/25"
+          : "border border-amber-500/25 bg-white/80 text-slate-700 shadow-sm hover:border-amber-400 hover:bg-amber-50/50 hover:text-slate-900 dark:border-amber-500/20 dark:bg-white/5 dark:text-amber-100 dark:hover:border-amber-400/40 dark:hover:bg-amber-500/10 dark:hover:text-white"
       }`}
     >
       {children}

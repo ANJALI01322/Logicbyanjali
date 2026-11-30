@@ -48,7 +48,7 @@ export default function Intro({ onComplete }: IntroProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-[#050816] transition-all duration-500 ${
+      className={`fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-[#0C080B] transition-all duration-500 ${
         closing
           ? "scale-[1.02] opacity-0"
           : "scale-100 opacity-100"
@@ -59,11 +59,11 @@ export default function Intro({ onComplete }: IntroProps) {
         className="
           pointer-events-none
           absolute left-1/2 top-1/2
-          h-[420px] w-[420px]
+          h-[450px] w-[450px]
           -translate-x-1/2 -translate-y-1/2
           rounded-full
-          bg-blue-500/10
-          blur-[120px]
+          bg-rose-900/20
+          blur-[130px]
         "
       />
 
@@ -75,8 +75,8 @@ export default function Intro({ onComplete }: IntroProps) {
           h-2 w-2
           animate-pulse
           rounded-full
-          bg-blue-400/70
-          shadow-[0_0_30px_8px_rgba(59,130,246,0.15)]
+          bg-amber-400/80
+          shadow-[0_0_30px_8px_rgba(251,191,36,0.3)]
         "
       />
 
@@ -101,7 +101,7 @@ export default function Intro({ onComplete }: IntroProps) {
           className={`
             mb-7 flex items-center gap-3
             text-[10px] font-medium uppercase
-            tracking-[0.45em] text-gray-500
+            tracking-[0.45em] text-amber-200/60
             transition-all duration-700
             ${
               showContent
@@ -110,11 +110,11 @@ export default function Intro({ onComplete }: IntroProps) {
             }
           `}
         >
-          <span className="h-px w-8 bg-white/20" />
+          <span className="h-px w-8 bg-amber-500/20" />
 
           Portfolio
 
-          <span className="h-px w-8 bg-white/20" />
+          <span className="h-px w-8 bg-amber-500/20" />
         </div>
 
         {/* Name */}
@@ -140,9 +140,9 @@ export default function Intro({ onComplete }: IntroProps) {
             <span
               className="
                 bg-gradient-to-r
-                from-blue-400
-                via-cyan-300
-                to-violet-400
+                from-amber-200
+                via-amber-400
+                to-rose-400
                 bg-clip-text
                 text-transparent
               "
@@ -156,7 +156,7 @@ export default function Intro({ onComplete }: IntroProps) {
             className="
               pointer-events-none
               absolute inset-0 -z-10
-              bg-blue-500/10
+              bg-amber-600/10
               blur-3xl
             "
           />
@@ -170,7 +170,7 @@ export default function Intro({ onComplete }: IntroProps) {
             text-center
             text-sm
             tracking-[0.18em]
-            text-gray-500
+            text-amber-200/60
             transition-all duration-1000
             sm:text-base
             ${
@@ -187,16 +187,16 @@ export default function Intro({ onComplete }: IntroProps) {
         <div className="mt-12 w-64">
 
           {/* Progress Line */}
-          <div className="relative h-px overflow-hidden bg-white/10">
+          <div className="relative h-px overflow-hidden bg-amber-500/20">
 
             <div
               className="
                 absolute left-0 top-0
                 h-full
                 bg-gradient-to-r
-                from-violet-400
-                via-blue-400
-                to-cyan-300
+                from-[#781834]
+                via-[#D4AF37]
+                to-[#9E1B3E]
               "
               style={{
                 width: `${progress}%`,
@@ -210,8 +210,8 @@ export default function Intro({ onComplete }: IntroProps) {
                 h-2 w-2
                 -translate-y-1/2
                 rounded-full
-                bg-white
-                shadow-[0_0_15px_4px_rgba(96,165,250,0.7)]
+                bg-amber-300
+                shadow-[0_0_15px_4px_rgba(251,191,36,0.9)]
               "
               style={{
                 left: `${progress}%`,
@@ -228,7 +228,7 @@ export default function Intro({ onComplete }: IntroProps) {
               text-[9px]
               uppercase
               tracking-[0.3em]
-              text-gray-600
+              text-amber-200/50
             "
           >
             <span>Loading</span>
@@ -237,21 +237,9 @@ export default function Intro({ onComplete }: IntroProps) {
           </div>
 
         </div>
+
       </div>
 
-      {/* Bottom Branding */}
-      <div
-        className="
-          absolute bottom-8 left-1/2
-          -translate-x-1/2
-          text-[9px]
-          uppercase
-          tracking-[0.4em]
-          text-gray-700
-        "
-      >
-        LogicByAnjali
-      </div>
     </div>
   );
 }

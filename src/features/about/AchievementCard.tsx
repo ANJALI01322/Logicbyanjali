@@ -7,16 +7,16 @@ export default function AchievementCard() {
   return (
     <TiltCard
       tiltAmount={8}
-      glowColor="rgba(245, 158, 11, 0.15)"
+      glowColor="rgba(217, 119, 6, 0.2)"
       className="
         group relative overflow-hidden rounded-[30px]
-        border border-slate-200/90 bg-white/85
-        p-7 shadow-[0_12px_40px_rgba(15,23,42,0.05)]
+        border border-amber-500/20 bg-white/85
+        p-7 shadow-[0_12px_40px_rgba(24,17,20,0.05)]
         backdrop-blur-2xl transition-all duration-300
-        hover:border-amber-400 hover:shadow-[0_20px_50px_rgba(245,158,11,0.12)]
-        dark:border-white/10 dark:bg-[#0A0E1A]/85
+        hover:border-amber-400 hover:shadow-[0_20px_50px_rgba(217,119,6,0.15)]
+        dark:border-amber-500/20 dark:bg-[#120B10]/85
         dark:shadow-none dark:hover:border-amber-400/40
-        dark:hover:bg-[#0F1424]
+        dark:hover:bg-[#180E15]
       "
     >
       <div className="relative">
@@ -29,7 +29,7 @@ export default function AchievementCard() {
                 rounded-2xl border border-amber-400/40
                 bg-amber-50 text-base font-black
                 text-amber-600 shadow-2xs dark:bg-amber-500/15
-                dark:text-amber-400
+                dark:text-amber-300
               "
             >
               LC
@@ -42,7 +42,7 @@ export default function AchievementCard() {
                 </h4>
                 <Trophy className="h-4 w-4 text-amber-500" />
               </div>
-              <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
+              <p className="font-mono text-xs text-amber-200/60 dark:text-amber-200/60">
                 Data Structures & Algorithms Mastery
               </p>
             </div>
@@ -52,7 +52,7 @@ export default function AchievementCard() {
             href="https://leetcode.com/u/Anjali0313/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-2xs transition-all hover:border-amber-400 hover:text-amber-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-amber-400/40 dark:hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/20 bg-white text-slate-600 shadow-2xs transition-all hover:border-amber-400 hover:text-amber-600 dark:border-amber-500/20 dark:bg-white/5 dark:text-slate-300 dark:hover:border-amber-400/40 dark:hover:text-white"
             title="Open LeetCode Profile"
           >
             <ExternalLink className="h-4 w-4" />
@@ -61,12 +61,12 @@ export default function AchievementCard() {
 
         {/* Stats Grid */}
         <div className="mt-6 grid grid-cols-2 gap-3.5">
-          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/90 p-4 dark:border-white/10 dark:bg-black/40">
+          <div className="rounded-2xl border border-amber-500/15 bg-slate-50/90 p-4 dark:border-amber-500/15 dark:bg-black/50">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-200/60 dark:text-amber-200/60">
                 Solved
               </span>
-              <CheckCircle className="h-3.5 w-3.5 text-emerald-500" />
+              <CheckCircle className="h-3.5 w-3.5 text-amber-400" />
             </div>
             <p className="mt-1 text-3xl font-black text-slate-900 dark:text-white">
               150+
@@ -74,9 +74,9 @@ export default function AchievementCard() {
             <span className="font-mono text-[10px] text-slate-400">Problems Completed</span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/90 p-4 dark:border-white/10 dark:bg-black/40">
+          <div className="rounded-2xl border border-amber-500/15 bg-slate-50/90 p-4 dark:border-amber-500/15 dark:bg-black/50">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-200/60 dark:text-amber-200/60">
                 Consistency
               </span>
               <Flame className="h-3.5 w-3.5 text-amber-500 fill-amber-500" />
@@ -98,7 +98,7 @@ export default function AchievementCard() {
           href="https://leetcode.com/u/Anjali0313/"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-amber-600 transition-colors duration-200 hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300"
+          className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-amber-600 transition-colors duration-200 hover:text-amber-700 dark:text-amber-300 dark:hover:text-amber-200"
         >
           <span>View Verified LeetCode Profile (@Anjali0313)</span>
           <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>

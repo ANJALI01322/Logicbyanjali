@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ProjectCard from "./ProjectCard";
 import { projects } from "./projects";
-import { Layers, ChevronLeft, ChevronRight, LayoutGrid, SlidersHorizontal, Sparkles } from "lucide-react";
+import { Layers, ChevronLeft, ChevronRight, LayoutGrid, SlidersHorizontal } from "lucide-react";
 
 const categories = [
   { id: "all", label: "All Architecture (6)" },
@@ -15,14 +15,14 @@ const categories = [
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [viewMode, setViewMode] = useState<"slider" | "grid">("slider");
+  const [viewMode, setViewMode] = useState<"slider" | "grid">("grid");
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const filteredProjects = projects.filter((project) => {
     if (activeCategory === "all") return true;
     if (activeCategory === "ai") {
       return project.technologies.some((t) =>
-        ["AI", "Groq AI", "Google Gemini AI", "LangGraph", "Computer Vision"].includes(t)
+        ["AI", "Groq AI", "Google Gemini AI", "LangGraph", "Computer Vision", "Machine Learning"].includes(t)
       );
     }
     if (activeCategory === "fullstack") {
@@ -49,35 +49,35 @@ export default function Projects() {
   return (
     <section
       id="work"
-      className="relative mx-auto max-w-7xl px-6 py-32"
+      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-20 lg:py-32"
     >
-      {/* Background Ambient Mesh */}
-      <div className="pointer-events-none absolute left-1/2 top-24 -z-10 h-80 w-[700px] -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-500/15 via-purple-500/10 to-emerald-500/5 blur-[150px]" />
+      {/* Background Ambient Mesh in Wine & Champagne Amber */}
+      <div className="pointer-events-none absolute left-1/2 top-24 -z-10 h-80 w-[700px] -translate-x-1/2 rounded-full bg-gradient-to-r from-rose-900/15 via-amber-600/10 to-transparent blur-[150px]" />
 
       {/* Section Header */}
       <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-slate-300 shadow-2xs backdrop-blur-md">
-            <Layers className="h-3.5 w-3.5 text-indigo-400" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-200 shadow-2xs backdrop-blur-md">
+            <Layers className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />
             <span className="font-mono text-[11px]">[02] // PRODUCTION INDEX</span>
           </div>
 
-          <h2 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h2 className="mt-5 text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white">
             Selected{" "}
-            <span className="bg-gradient-to-r from-indigo-400 via-purple-300 to-emerald-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-amber-600 via-amber-500 to-rose-700 dark:from-amber-200 dark:via-amber-300 dark:to-rose-400 bg-clip-text text-transparent">
               engineering works.
             </span>
           </h2>
 
-          <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
             High-throughput web applications, autonomous AI graph flows, and real-time distributed systems.
           </p>
         </div>
 
-        {/* View Switcher & Category Tabs */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* View Switcher & Category Tabs (mobile scrollable) */}
+        <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
           {/* Category Tabs */}
-          <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-white/10 bg-[#090D18]/90 p-1.5 shadow-xs backdrop-blur-xl">
+          <div className="flex max-w-full overflow-x-auto no-scrollbar items-center gap-1 rounded-2xl border border-amber-500/20 bg-white/80 dark:bg-[#120B10]/90 p-1.5 shadow-xs backdrop-blur-xl">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id;
               return (
@@ -88,14 +88,16 @@ export default function Projects() {
                     setActiveCategory(cat.id);
                     setCurrentSlide(0);
                   }}
-                  className={`relative rounded-xl px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors duration-300 ${
-                    isActive ? "text-white" : "text-slate-400 hover:text-white"
+                  className={`relative shrink-0 rounded-xl px-3 py-1.5 font-mono text-xs font-semibold transition-colors duration-300 ${
+                    isActive
+                      ? "text-white"
+                      : "text-slate-700 hover:text-slate-900 dark:text-amber-100/60 dark:hover:text-white"
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="activeCategoryPill"
-                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 shadow-md shadow-indigo-500/25"
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#781834] via-[#9E1B3E] to-[#92400E] shadow-md shadow-rose-950/40 border border-amber-400/25"
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
@@ -106,13 +108,15 @@ export default function Projects() {
           </div>
 
           {/* Slider vs Grid Toggle */}
-          <div className="flex items-center gap-1 rounded-2xl border border-white/10 bg-[#090D18]/90 p-1.5">
+          <div className="flex items-center gap-1 rounded-2xl border border-amber-500/20 bg-white/80 dark:bg-[#120B10]/90 p-1.5 shadow-xs">
             <button
               type="button"
               onClick={() => setViewMode("slider")}
               title="Interactive Slider View"
               className={`flex h-8 w-8 items-center justify-center rounded-xl transition ${
-                viewMode === "slider" ? "bg-white/15 text-white" : "text-slate-400 hover:text-white"
+                viewMode === "slider"
+                  ? "bg-[#781834] text-white dark:bg-amber-500/20 dark:text-amber-200"
+                  : "text-slate-600 hover:text-slate-900 dark:text-amber-100/60 dark:hover:text-white"
               }`}
             >
               <SlidersHorizontal className="h-4 w-4" />
@@ -122,7 +126,9 @@ export default function Projects() {
               onClick={() => setViewMode("grid")}
               title="Grid View"
               className={`flex h-8 w-8 items-center justify-center rounded-xl transition ${
-                viewMode === "grid" ? "bg-white/15 text-white" : "text-slate-400 hover:text-white"
+                viewMode === "grid"
+                  ? "bg-[#781834] text-white dark:bg-amber-500/20 dark:text-amber-200"
+                  : "text-slate-600 hover:text-slate-900 dark:text-amber-100/60 dark:hover:text-white"
               }`}
             >
               <LayoutGrid className="h-4 w-4" />
@@ -133,47 +139,51 @@ export default function Projects() {
 
       {/* SLIDER VIEW */}
       {viewMode === "slider" && filteredProjects.length > 0 && (
-        <div className="mt-14">
+        <div className="mt-8 sm:mt-12">
           {/* Main Slide Card with 3D feel */}
           <div className="relative">
             <AnimatePresence mode="wait">
               <motion.div
                 key={filteredProjects[currentSlide].title}
-                initial={{ opacity: 0, x: 50, scale: 0.98 }}
+                initial={{ opacity: 0, x: 40, scale: 0.98 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: -50, scale: 0.98 }}
+                exit={{ opacity: 0, x: -40, scale: 0.98 }}
                 transition={{ duration: 0.45, ease: "easeInOut" }}
-                className="max-w-4xl mx-auto"
+                className="max-w-xl mx-auto"
               >
                 <ProjectCard
                   title={filteredProjects[currentSlide].title}
+                  badge={filteredProjects[currentSlide].badge}
+                  tagline={filteredProjects[currentSlide].tagline}
                   description={filteredProjects[currentSlide].description}
+                  highlights={filteredProjects[currentSlide].highlights}
                   technologies={filteredProjects[currentSlide].technologies}
                   status={filteredProjects[currentSlide].status}
                   image={filteredProjects[currentSlide].image}
                   github={filteredProjects[currentSlide].github}
                   live={filteredProjects[currentSlide].live}
+                  featured={filteredProjects[currentSlide].featured}
                   index={currentSlide}
                 />
               </motion.div>
             </AnimatePresence>
 
             {/* Slider Navigation Buttons */}
-            <div className="mt-8 flex items-center justify-center gap-4">
+            <div className="mt-8 flex items-center justify-center gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={prevSlide}
                 aria-label="Previous project"
-                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:border-indigo-400 hover:bg-white/10 active:scale-95"
+                className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border border-amber-500/20 bg-white/80 dark:bg-white/5 text-slate-800 dark:text-white shadow-md backdrop-blur-md transition-all hover:scale-105 hover:border-amber-400 active:scale-95"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
 
               {/* Slide Counter & Dots */}
-              <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-black/40 px-4 py-2 font-mono text-xs text-slate-300">
-                <span className="font-bold text-white">0{currentSlide + 1}</span>
-                <span className="text-slate-500">/</span>
-                <span className="text-slate-500">0{filteredProjects.length}</span>
+              <div className="flex items-center gap-2 rounded-2xl border border-amber-500/20 bg-white/90 dark:bg-black/50 px-3.5 sm:px-4 py-2 font-mono text-xs text-slate-800 dark:text-amber-200/80 shadow-xs">
+                <span className="font-bold text-slate-900 dark:text-white">0{currentSlide + 1}</span>
+                <span className="text-amber-600/50 dark:text-amber-500/50">/</span>
+                <span className="text-slate-500 dark:text-amber-500/50">0{filteredProjects.length}</span>
                 <div className="ml-2 flex items-center gap-1.5">
                   {filteredProjects.map((_, i) => (
                     <button
@@ -181,7 +191,7 @@ export default function Projects() {
                       type="button"
                       onClick={() => setCurrentSlide(i)}
                       className={`h-1.5 rounded-full transition-all ${
-                        currentSlide === i ? "w-6 bg-indigo-400" : "w-1.5 bg-white/20 hover:bg-white/40"
+                        currentSlide === i ? "w-6 bg-[#781834] dark:bg-amber-400" : "w-1.5 bg-slate-300 dark:bg-white/20 hover:bg-slate-400"
                       }`}
                     />
                   ))}
@@ -192,7 +202,7 @@ export default function Projects() {
                 type="button"
                 onClick={nextSlide}
                 aria-label="Next project"
-                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:border-indigo-400 hover:bg-white/10 active:scale-95"
+                className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border border-amber-500/20 bg-white/80 dark:bg-white/5 text-slate-800 dark:text-white shadow-md backdrop-blur-md transition-all hover:scale-105 hover:border-amber-400 active:scale-95"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -205,7 +215,7 @@ export default function Projects() {
       {viewMode === "grid" && (
         <motion.div
           layout
-          className="mt-14 grid gap-8 lg:grid-cols-2"
+          className="mt-8 sm:mt-12 grid gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => (
@@ -219,12 +229,16 @@ export default function Projects() {
               >
                 <ProjectCard
                   title={project.title}
+                  badge={project.badge}
+                  tagline={project.tagline}
                   description={project.description}
+                  highlights={project.highlights}
                   technologies={project.technologies}
                   status={project.status}
                   image={project.image}
                   github={project.github}
                   live={project.live}
+                  featured={project.featured}
                   index={idx}
                 />
               </motion.div>

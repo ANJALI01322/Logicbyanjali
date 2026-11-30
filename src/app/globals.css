@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -20,14 +20,14 @@
 }
 
 :root {
-  --background: #fbfbfd;
-  --foreground: #090d16;
+  --background: #FAF7F2;
+  --foreground: #181114;
   --radius: 0.75rem;
 }
 
 .dark {
-  --background: #080b13;
-  --foreground: #f8fafc;
+  --background: #090608;
+  --foreground: #FDFBF7;
 }
 
 @layer base {
@@ -35,19 +35,28 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  html {
+    background-color: #FAF7F2;
+    color: #181114;
+  }
+  html.dark {
+    background-color: #090608;
+    color: #FDFBF7;
+  }
   body {
-    background-color: #fbfbfd;
-    color: #090d16;
-    transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color: #FAF7F2;
+    color: #181114;
+    transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-x: hidden;
   }
   html.dark body {
-    background-color: #080b13;
-    color: #f8fafc;
+    background-color: #090608;
+    color: #FDFBF7;
   }
 }
 
 /* =========================================================
-   Elite International Ambient Glow & Micro-Grid Atmosphere
+   Luxury Wine Burgundy & Champagne Gold Atmosphere
 ========================================================= */
 
 /* Light Mode Luxury Atmosphere */
@@ -56,9 +65,9 @@ html:not(.dark) body::before {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.06), transparent 32%),
-    radial-gradient(circle at 90% 20%, rgba(168, 85, 247, 0.05), transparent 35%),
-    radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.04), transparent 40%);
+    radial-gradient(circle at 10% 10%, rgba(136, 25, 56, 0.06), transparent 32%),
+    radial-gradient(circle at 90% 20%, rgba(217, 119, 6, 0.05), transparent 35%),
+    radial-gradient(circle at 50% 85%, rgba(180, 83, 9, 0.05), transparent 40%);
   pointer-events: none;
   z-index: -2;
 }
@@ -68,8 +77,8 @@ html:not(.dark) body::after {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+    linear-gradient(rgba(120, 24, 52, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 24, 52, 0.04) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(circle at 50% 35%, black 45%, transparent 100%);
   -webkit-mask-image: radial-gradient(circle at 50% 35%, black 45%, transparent 100%);
@@ -77,15 +86,15 @@ html:not(.dark) body::after {
   z-index: -1;
 }
 
-/* Dark Mode Obsidian Atmosphere */
+/* Dark Mode Obsidian & Wine Velvet Atmosphere */
 html.dark body::before {
   content: "";
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.12), transparent 35%),
-    radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.10), transparent 38%),
-    radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.08), transparent 42%);
+    radial-gradient(circle at 15% 15%, rgba(136, 25, 56, 0.16), transparent 38%),
+    radial-gradient(circle at 85% 25%, rgba(217, 119, 6, 0.12), transparent 38%),
+    radial-gradient(circle at 50% 80%, rgba(160, 35, 68, 0.10), transparent 45%);
   pointer-events: none;
   z-index: -2;
 }
@@ -95,8 +104,8 @@ html.dark body::after {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(rgba(245, 158, 11, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 158, 11, 0.025) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(circle at 50% 40%, black 50%, transparent 100%);
   -webkit-mask-image: radial-gradient(circle at 50% 40%, black 50%, transparent 100%);
@@ -108,7 +117,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom Scrollbar for sleek desktop feel */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
 }
@@ -116,42 +125,62 @@ html {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.3);
+  background: rgba(217, 119, 6, 0.3);
   border-radius: 9999px;
 }
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
-}
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.5);
-}
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(217, 119, 6, 0.5);
 }
 
-/* =========================================================
-   Smooth Infinite Sliding Marquee Animations
-========================================================= */
-@keyframes marqueeLeft {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-33.333333%); }
+/* Hide scrollbars for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-@keyframes marqueeRight {
-  0% { transform: translateX(-33.333333%); }
-  100% { transform: translateX(0); }
+/* Selection Color */
+::selection {
+  background: rgba(136, 25, 56, 0.4);
+  color: #FDFBF7;
+}
+
+/* Infinite Marquee sliding animations (Smooth continuous loop) */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
 }
 
 .animate-marquee-left {
-  animation: marqueeLeft linear infinite;
+  display: flex;
+  width: max-content;
+  animation: marquee-left var(--marquee-duration, 35s) linear infinite;
+  will-change: transform;
 }
 
 .animate-marquee-right {
-  animation: marqueeRight linear infinite;
+  display: flex;
+  width: max-content;
+  animation: marquee-right var(--marquee-duration, 35s) linear infinite;
+  will-change: transform;
 }
 
 .animate-marquee-left:hover,
 .animate-marquee-right:hover {
   animation-play-state: paused;
 }
-
