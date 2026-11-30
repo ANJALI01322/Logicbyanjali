@@ -6,9 +6,9 @@ import { Logo } from "@/components/branding";
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-slate-200/80 bg-white/50 backdrop-blur-md transition-colors duration-300 dark:border-amber-500/15 dark:bg-transparent">
+    <footer className="relative border-t border-slate-200/80 bg-white/50 backdrop-blur-md transition-colors duration-300 dark:border-amber-500/15 dark:bg-transparent overflow-hidden w-full max-w-full">
       {/* Soft background glow in brand tones */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-rose-900/15 blur-[100px]" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-[300px] sm:w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-rose-900/15 blur-[100px]" />
 
       <div className="relative mx-auto max-w-7xl px-6 py-12">
         {/* Main Footer */}

@@ -49,10 +49,10 @@ export default function Projects() {
   return (
     <section
       id="work"
-      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-20 lg:py-32"
+      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-24 lg:py-32 overflow-hidden w-full max-w-full"
     >
       {/* Background Ambient Mesh in Wine & Champagne Amber */}
-      <div className="pointer-events-none absolute left-1/2 top-24 -z-10 h-80 w-[700px] -translate-x-1/2 rounded-full bg-gradient-to-r from-rose-900/15 via-amber-600/10 to-transparent blur-[150px]" />
+      <div className="pointer-events-none absolute left-1/2 top-24 -z-10 h-60 w-[340px] sm:h-80 sm:w-[600px] -translate-x-1/2 rounded-full bg-gradient-to-r from-rose-900/15 via-amber-600/10 to-transparent blur-[120px]" />
 
       {/* Section Header */}
       <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">

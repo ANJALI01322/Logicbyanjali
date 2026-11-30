@@ -6,7 +6,7 @@ export default function JourneySection() {
   return (
     <section
       id="journey"
-      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-20 lg:py-32"
+      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-24 lg:py-32 overflow-hidden w-full max-w-full"
     >
       {/* Background Glow */}
       <div className="pointer-events-none absolute left-10 top-20 -z-10 h-72 w-72 rounded-full bg-rose-900/15 blur-[130px] dark:bg-rose-900/25" />

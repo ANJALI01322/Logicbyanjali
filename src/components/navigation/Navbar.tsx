@@ -22,7 +22,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-amber-500/15 bg-[#FAF7F2]/90 dark:bg-[#0C080B]/85 backdrop-blur-2xl transition-colors duration-300">
+    <header className="sticky top-0 z-50 border-b border-amber-500/15 bg-[#FAF7F2]/90 dark:bg-[#0C080B]/85 backdrop-blur-2xl transition-colors duration-300 w-full max-w-full overflow-hidden">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
 
         {/* Brand */}

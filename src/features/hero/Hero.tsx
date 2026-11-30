@@ -38,32 +38,32 @@ const techMarqueeAI = [
 
 export default function Hero() {
   return (
-    <section className="relative flex flex-col justify-center min-h-[calc(100vh-80px)] py-10 lg:py-24 overflow-hidden">
+    <section className="relative flex flex-col justify-center min-h-[calc(100vh-80px)] py-10 lg:py-24 overflow-hidden w-full max-w-full">
       
-      {/* =========================================================
-          Signature Brand Watermark ('A' Namaste Emblem behind Text)
-          Subtle, elegant, clearly visible yet non-intrusive
-      ========================================================= */}
-      <div className="pointer-events-none absolute left-1/2 top-[46%] -z-10 -translate-x-1/2 -translate-y-1/2 select-none flex items-center justify-center">
-        {/* Ambient Wine & Champagne Bloom behind Emblem */}
-        <div className="absolute h-[380px] w-[380px] sm:h-[600px] sm:w-[600px] rounded-full bg-gradient-to-tr from-rose-900/15 via-amber-600/10 to-transparent blur-[120px] pointer-events-none" />
+      {/* Background Ambient Atmosphere (Strictly clipped to avoid mobile horizontal scroll) */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        {/* Ambient Glow Left */}
+        <div className="absolute -left-16 top-10 h-72 w-72 sm:h-[500px] sm:w-[500px] rounded-full bg-gradient-to-br from-rose-900/15 via-amber-600/10 to-transparent blur-[120px]" />
         
-        {/* The Watermark Emblem (Exactly the user's uploaded logo) */}
-        <div className="relative h-[320px] w-[320px] sm:h-[480px] sm:w-[480px] lg:h-[560px] lg:w-[560px] max-w-[90vw] transition-opacity duration-700 opacity-[0.08] dark:opacity-[0.11]">
-          <Image
-            src="/brand/logo-icon.png"
-            alt=""
-            aria-hidden="true"
-            fill
-            className="object-contain filter drop-shadow-[0_0_60px_rgba(217,119,6,0.3)]"
-            priority
-          />
+        {/* Ambient Glow Right */}
+        <div className="absolute -right-16 bottom-10 h-72 w-72 sm:h-[500px] sm:w-[500px] rounded-full bg-gradient-to-bl from-amber-600/15 via-rose-950/15 to-transparent blur-[120px]" />
+        
+        {/* Signature Brand Watermark ('A' Namaste Emblem behind Text) */}
+        <div className="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 select-none flex items-center justify-center">
+          <div className="absolute h-[320px] w-[320px] sm:h-[500px] sm:w-[500px] rounded-full bg-gradient-to-tr from-rose-900/15 via-amber-600/10 to-transparent blur-[100px]" />
+          
+          <div className="relative h-[260px] w-[260px] sm:h-[440px] sm:w-[440px] lg:h-[540px] lg:w-[540px] max-w-[85vw] max-h-[85vw] transition-opacity duration-700 opacity-[0.08] dark:opacity-[0.11]">
+            <Image
+              src="/brand/logo-icon.png"
+              alt=""
+              aria-hidden="true"
+              fill
+              className="object-contain filter drop-shadow-[0_0_50px_rgba(217,119,6,0.3)]"
+              priority
+            />
+          </div>
         </div>
       </div>
-
-      {/* Atmospheric Ambient Glows in Logo Color (Wine & Amber Gold) */}
-      <div className="pointer-events-none absolute -left-20 top-20 -z-10 h-72 w-72 sm:h-[500px] sm:w-[500px] rounded-full bg-gradient-to-br from-rose-900/15 via-amber-600/10 to-transparent blur-[140px]" />
-      <div className="pointer-events-none absolute -right-20 bottom-10 -z-10 h-72 w-72 sm:h-[500px] sm:w-[500px] rounded-full bg-gradient-to-bl from-amber-600/15 via-rose-950/15 to-transparent blur-[140px]" />
 
       <div className="grid w-full items-center gap-10 lg:gap-12 lg:grid-cols-[1.2fr_0.8fr] relative z-10">
         <FadeIn>
@@ -76,23 +76,27 @@ export default function Hero() {
       </div>
 
       {/* Dual Infinite Sliding Tech Radar (Full-Stack & Autonomous AI) */}
-      <div className="mt-12 sm:mt-16 space-y-2 border-y border-amber-500/15 bg-white/60 dark:bg-black/40 py-2.5 sm:py-3 backdrop-blur-xl">
+      <div className="mt-10 sm:mt-16 space-y-2 border-y border-amber-500/15 bg-white/60 dark:bg-black/40 py-2 sm:py-3 backdrop-blur-xl w-full max-w-full overflow-hidden">
         {/* Row 1: Full-Stack & Architecture (Sliding Left) */}
-        <div className="mx-auto flex items-center gap-3 sm:gap-4">
+        <div className="mx-auto flex w-full min-w-0 items-center gap-2 sm:gap-4 overflow-hidden px-2 sm:px-0">
           <div className="hidden sm:flex shrink-0 items-center gap-2 border-r border-amber-500/20 pr-4 pl-2 font-mono text-[10px] uppercase tracking-widest text-amber-900/80 dark:text-amber-200/70">
             <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
             <span>Tech Radar</span>
           </div>
-          <Marquee items={techMarqueeFullstack} direction="left" speed={30} />
+          <div className="min-w-0 flex-1 overflow-hidden w-full">
+            <Marquee items={techMarqueeFullstack} direction="left" speed={30} />
+          </div>
         </div>
 
         {/* Row 2: AI & Machine Learning Systems (Sliding Right) */}
-        <div className="mx-auto flex items-center gap-3 sm:gap-4 border-t border-amber-500/10 pt-2">
+        <div className="mx-auto flex w-full min-w-0 items-center gap-2 sm:gap-4 border-t border-amber-500/10 pt-1.5 sm:pt-2 overflow-hidden px-2 sm:px-0">
           <div className="hidden sm:flex shrink-0 items-center gap-2 border-r border-amber-500/20 pr-4 pl-2 font-mono text-[10px] uppercase tracking-widest text-rose-800 dark:text-rose-300/80">
             <span className="h-2 w-2 rounded-full bg-rose-500 animate-ping" />
             <span>AI Radar</span>
           </div>
-          <Marquee items={techMarqueeAI} direction="right" speed={34} />
+          <div className="min-w-0 flex-1 overflow-hidden w-full">
+            <Marquee items={techMarqueeAI} direction="right" speed={34} />
+          </div>
         </div>
       </div>
     </section>

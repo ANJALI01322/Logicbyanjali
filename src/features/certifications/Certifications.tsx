@@ -138,7 +138,7 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-20 lg:py-32"
+      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-24 lg:py-32 overflow-hidden w-full max-w-full"
     >
       {/* Background Soft Glow in Brand Colors */}
       <div className="pointer-events-none absolute right-16 top-16 -z-10 h-80 w-80 rounded-full bg-gradient-to-tr from-rose-900/15 via-amber-600/10 to-transparent blur-[150px]" />

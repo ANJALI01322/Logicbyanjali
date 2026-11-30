@@ -16,24 +16,27 @@ export default function SystemHUD() {
   };
 
   return (
-    <div className="relative mt-8 w-full max-w-xl overflow-hidden rounded-2xl border border-amber-500/20 bg-slate-900/95 text-slate-100 shadow-2xl backdrop-blur-2xl transition-all duration-300 dark:border-amber-500/20 dark:bg-[#120B10]/95">
+    <div className="relative mt-6 sm:mt-8 w-full max-w-full sm:max-w-xl overflow-hidden rounded-2xl border border-amber-500/20 bg-slate-900/95 text-slate-100 shadow-2xl backdrop-blur-2xl transition-all duration-300 dark:border-amber-500/20 dark:bg-[#120B10]/95">
       {/* Window Title Bar */}
-      <div className="flex items-center justify-between border-b border-amber-500/10 px-4 py-3 bg-white/[0.02]">
-        <div className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-full bg-rose-500/80 transition hover:opacity-100" />
-          <span className="h-3 w-3 rounded-full bg-amber-500/80 transition hover:opacity-100" />
-          <span className="h-3 w-3 rounded-full bg-yellow-500/80 transition hover:opacity-100" />
-          <span className="ml-2 font-mono text-[11px] font-semibold tracking-wider text-amber-200/70">
+      <div className="flex items-center justify-between border-b border-amber-500/10 px-3 sm:px-4 py-2 sm:py-3 bg-white/[0.02]">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-rose-500/80" />
+          <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-amber-500/80" />
+          <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-yellow-500/80" />
+          <span className="hidden sm:inline ml-2 font-mono text-[11px] font-semibold tracking-wider text-amber-200/70">
             anjali@logicbyanjali: ~
+          </span>
+          <span className="sm:hidden ml-1 font-mono text-[9.5px] font-semibold text-amber-200/70">
+            ~ shell
           </span>
         </div>
 
         {/* Tab switchers */}
-        <div className="flex items-center gap-1 rounded-lg bg-black/40 p-1 border border-amber-500/15">
+        <div className="flex items-center gap-0.5 sm:gap-1 rounded-lg bg-black/40 p-0.5 sm:p-1 border border-amber-500/15">
           <button
             type="button"
             onClick={() => setActiveTab("terminal")}
-            className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
+            className={`flex items-center gap-1 sm:gap-1.5 rounded-md px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium transition ${
               activeTab === "terminal"
                 ? "bg-gradient-to-r from-[#781834] to-[#92400E] text-white shadow-xs"
                 : "text-amber-100/60 hover:text-white"
@@ -46,7 +49,7 @@ export default function SystemHUD() {
           <button
             type="button"
             onClick={() => setActiveTab("metrics")}
-            className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
+            className={`flex items-center gap-1 sm:gap-1.5 rounded-md px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium transition ${
               activeTab === "metrics"
                 ? "bg-gradient-to-r from-[#781834] to-[#92400E] text-white shadow-xs"
                 : "text-amber-100/60 hover:text-white"
@@ -59,7 +62,7 @@ export default function SystemHUD() {
           <button
             type="button"
             onClick={() => setActiveTab("stack")}
-            className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
+            className={`flex items-center gap-1 sm:gap-1.5 rounded-md px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium transition ${
               activeTab === "stack"
                 ? "bg-gradient-to-r from-[#781834] to-[#92400E] text-white shadow-xs"
                 : "text-amber-100/60 hover:text-white"

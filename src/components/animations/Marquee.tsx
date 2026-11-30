@@ -17,7 +17,7 @@ export default function Marquee({
   const duplicatedItems = [...items, ...items];
 
   return (
-    <div className="relative w-full overflow-hidden py-1.5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+    <div className="relative w-full max-w-full min-w-0 overflow-hidden py-1 sm:py-1.5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
       <div
         className={`flex w-max gap-3 sm:gap-4 ${
           direction === "left" ? "animate-marquee-left" : "animate-marquee-right"

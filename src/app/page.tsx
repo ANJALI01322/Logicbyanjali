@@ -31,7 +31,7 @@ export default function Home() {
       {/* Existing Portfolio */}
       <Navbar />
 
-      <main>
+      <main className="relative w-full max-w-full overflow-x-hidden">
         <Container>
           <Hero />
         </Container>
