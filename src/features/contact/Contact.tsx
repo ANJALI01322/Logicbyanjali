@@ -1,8 +1,9 @@
 "use client";
 
 import { FormEvent } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Send, MessageSquareCode } from "lucide-react";
+import { Mail, MapPin, Send, MessageSquareCode, ShieldCheck } from "lucide-react";
 
 export default function Contact() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -35,7 +36,7 @@ ${message}
   return (
     <section
       id="contact"
-      className="relative mx-auto max-w-7xl overflow-hidden px-4 sm:px-6 py-20 lg:py-32"
+      className="relative mx-auto max-w-7xl overflow-hidden px-4 sm:px-6 py-10 sm:py-14 lg:py-16 w-full max-w-full"
     >
       {/* Background Soft Radial Glow in Wine & Amber */}
       <motion.div
@@ -51,15 +52,29 @@ ${message}
         className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-rose-900/15 via-amber-600/10 to-transparent blur-[140px]"
       />
 
-      <div className="relative rounded-[28px] sm:rounded-[36px] border border-amber-500/20 bg-white/90 px-5 py-10 text-center shadow-[0_20px_70px_rgba(24,17,20,0.06)] backdrop-blur-2xl transition duration-500 dark:border-amber-500/20 dark:bg-[#120B10]/90 dark:shadow-2xl sm:px-12 lg:px-20">
+      <div className="relative rounded-[28px] sm:rounded-[36px] border border-amber-500/20 bg-white/90 px-5 py-10 text-center shadow-[0_20px_70px_rgba(24,17,20,0.06)] backdrop-blur-2xl transition duration-500 dark:border-amber-500/20 dark:bg-[#120B10]/90 dark:shadow-2xl sm:px-12 lg:px-20 overflow-hidden">
+        {/* Majestic Signature Brand Watermark ('A' Namaste Emblem behind Text) */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none flex items-center justify-center">
+          <div className="absolute h-[320px] w-[320px] sm:h-[480px] sm:w-[480px] rounded-full bg-gradient-to-tr from-rose-900/20 via-amber-600/15 to-transparent blur-[100px]" />
+          <div className="relative h-[260px] w-[260px] sm:h-[400px] sm:w-[400px] max-w-[85vw] max-h-[85vw] opacity-[0.16] sm:opacity-[0.20] dark:opacity-[0.22] dark:sm:opacity-[0.26] transition-opacity duration-500">
+            <Image
+              src="/brand/logo-icon.png"
+              alt=""
+              aria-hidden="true"
+              fill
+              className="object-contain filter drop-shadow-[0_0_60px_rgba(217,119,6,0.45)]"
+            />
+          </div>
+        </div>
+
         {/* Top Accent Pill */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-200 shadow-2xs backdrop-blur-md">
+        <div className="relative z-10 inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-200 shadow-2xs backdrop-blur-md">
           <MessageSquareCode className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />
           <span className="font-mono text-[11px]">Initiate Discussion</span>
         </div>
 
         {/* Heading */}
-        <h2 className="mx-auto mt-6 max-w-4xl text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white">
+        <h2 className="relative z-10 mx-auto mt-6 max-w-4xl text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white">
           Let&apos;s engineer something{" "}
           <span className="bg-gradient-to-r from-amber-600 via-amber-500 to-rose-700 dark:from-amber-200 dark:via-amber-300 dark:to-rose-400 bg-clip-text text-transparent">
             exceptional.
@@ -67,13 +82,13 @@ ${message}
         </h2>
 
         {/* Description */}
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 transition-colors duration-300 sm:text-lg dark:text-slate-300">
+        <p className="relative z-10 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 transition-colors duration-300 sm:text-lg dark:text-slate-300">
           Currently open to full-stack engineering roles, distributed systems projects,
           and impactful engineering collaborations.
         </p>
 
         {/* Contact Layout */}
-        <div className="mt-14 grid gap-8 text-left lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="relative z-10 mt-14 grid gap-8 text-left lg:grid-cols-[0.8fr_1.2fr]">
 
           {/* Left - Direct Info */}
           <div className="rounded-3xl border border-amber-500/15 bg-slate-50/80 p-7 sm:p-8 dark:border-amber-500/15 dark:bg-[#0A0609]/70">
@@ -164,6 +179,35 @@ ${message}
                     <path d="M12 20h7" />
                   </svg>
                 </a>
+              </div>
+            </div>
+
+            {/* Signature Brand Seal & Credential Stamp */}
+            <div className="mt-8 rounded-2xl border border-amber-500/20 bg-white/90 dark:bg-[#140C12]/90 p-4 shadow-xs backdrop-blur-xl flex items-center gap-3.5">
+              <div className="relative h-14 w-14 shrink-0 rounded-xl bg-gradient-to-tr from-[#781834] via-[#D4AF37] to-[#9E1B3E] p-[1.5px] shadow-md shadow-rose-950/20">
+                <div className="h-full w-full rounded-[10px] bg-white dark:bg-[#0B0609] p-1 flex items-center justify-center overflow-hidden">
+                  <Image
+                    src="/brand/logo-icon.png"
+                    alt="LogicByAnjali Emblem"
+                    width={50}
+                    height={50}
+                    className="h-full w-full object-contain filter drop-shadow-[0_1px_4px_rgba(217,119,6,0.3)]"
+                  />
+                </div>
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-mono text-[9px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-300">
+                    Official Brand Seal
+                  </span>
+                  <span className="h-1 w-1 rounded-full bg-amber-400" />
+                </div>
+                <p className="font-bold text-xs text-slate-900 dark:text-white truncate">
+                  LogicByAnjali • Software Engineering
+                </p>
+                <p className="font-mono text-[9.5px] text-slate-500 dark:text-slate-400 truncate">
+                  Precision • Purpose • Performance
+                </p>
               </div>
             </div>
           </div>

@@ -76,7 +76,7 @@ export default function TechStack() {
   return (
     <section
       id="tech-stack"
-      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-24 lg:py-32 overflow-hidden w-full max-w-full"
+      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 lg:py-16 overflow-hidden w-full max-w-full"
     >
       {/* Ambient background blur */}
       <div className="pointer-events-none absolute right-10 top-20 -z-10 h-80 w-80 rounded-full bg-gradient-to-bl from-rose-900/15 to-amber-600/10 blur-[140px]" />

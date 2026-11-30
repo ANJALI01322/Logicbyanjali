@@ -39,26 +39,26 @@ const techMarqueeAI = [
 export default function Hero() {
   return (
     <section className="relative flex flex-col justify-center min-h-[calc(100vh-80px)] py-10 lg:py-24 overflow-hidden w-full max-w-full">
-      
+
       {/* Background Ambient Atmosphere (Strictly clipped to avoid mobile horizontal scroll) */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         {/* Ambient Glow Left */}
         <div className="absolute -left-16 top-10 h-72 w-72 sm:h-[500px] sm:w-[500px] rounded-full bg-gradient-to-br from-rose-900/15 via-amber-600/10 to-transparent blur-[120px]" />
-        
+
         {/* Ambient Glow Right */}
         <div className="absolute -right-16 bottom-10 h-72 w-72 sm:h-[500px] sm:w-[500px] rounded-full bg-gradient-to-bl from-amber-600/15 via-rose-950/15 to-transparent blur-[120px]" />
-        
+
         {/* Signature Brand Watermark ('A' Namaste Emblem behind Text) */}
         <div className="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 select-none flex items-center justify-center">
-          <div className="absolute h-[320px] w-[320px] sm:h-[500px] sm:w-[500px] rounded-full bg-gradient-to-tr from-rose-900/15 via-amber-600/10 to-transparent blur-[100px]" />
-          
-          <div className="relative h-[260px] w-[260px] sm:h-[440px] sm:w-[440px] lg:h-[540px] lg:w-[540px] max-w-[85vw] max-h-[85vw] transition-opacity duration-700 opacity-[0.08] dark:opacity-[0.11]">
+          <div className="absolute h-[340px] w-[340px] sm:h-[550px] sm:w-[550px] rounded-full bg-gradient-to-tr from-rose-900/25 via-amber-600/18 to-transparent blur-[110px]" />
+
+          <div className="relative h-[280px] w-[280px] sm:h-[460px] sm:w-[460px] lg:h-[560px] lg:w-[560px] max-w-[88vw] max-h-[88vw] transition-opacity duration-700 opacity-[0.18] sm:opacity-[0.22] dark:opacity-[0.24] dark:sm:opacity-[0.28]">
             <Image
               src="/brand/logo-icon.png"
               alt=""
               aria-hidden="true"
               fill
-              className="object-contain filter drop-shadow-[0_0_50px_rgba(217,119,6,0.3)]"
+              className="object-contain filter drop-shadow-[0_0_60px_rgba(217,119,6,0.45)]"
               priority
             />
           </div>

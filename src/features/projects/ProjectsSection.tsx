@@ -49,7 +49,7 @@ export default function Projects() {
   return (
     <section
       id="work"
-      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-24 lg:py-32 overflow-hidden w-full max-w-full"
+      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 lg:py-16 overflow-hidden w-full max-w-full"
     >
       {/* Background Ambient Mesh in Wine & Champagne Amber */}
       <div className="pointer-events-none absolute left-1/2 top-24 -z-10 h-60 w-[340px] sm:h-80 sm:w-[600px] -translate-x-1/2 rounded-full bg-gradient-to-r from-rose-900/15 via-amber-600/10 to-transparent blur-[120px]" />
@@ -88,11 +88,10 @@ export default function Projects() {
                     setActiveCategory(cat.id);
                     setCurrentSlide(0);
                   }}
-                  className={`relative shrink-0 rounded-xl px-3 py-1.5 font-mono text-xs font-semibold transition-colors duration-300 ${
-                    isActive
-                      ? "text-white"
-                      : "text-slate-700 hover:text-slate-900 dark:text-amber-100/60 dark:hover:text-white"
-                  }`}
+                  className={`relative shrink-0 rounded-xl px-3 py-1.5 font-mono text-xs font-semibold transition-colors duration-300 ${isActive
+                    ? "text-white"
+                    : "text-slate-700 hover:text-slate-900 dark:text-amber-100/60 dark:hover:text-white"
+                    }`}
                 >
                   {isActive && (
                     <motion.div
@@ -113,11 +112,10 @@ export default function Projects() {
               type="button"
               onClick={() => setViewMode("slider")}
               title="Interactive Slider View"
-              className={`flex h-8 w-8 items-center justify-center rounded-xl transition ${
-                viewMode === "slider"
-                  ? "bg-[#781834] text-white dark:bg-amber-500/20 dark:text-amber-200"
-                  : "text-slate-600 hover:text-slate-900 dark:text-amber-100/60 dark:hover:text-white"
-              }`}
+              className={`flex h-8 w-8 items-center justify-center rounded-xl transition ${viewMode === "slider"
+                ? "bg-[#781834] text-white dark:bg-amber-500/20 dark:text-amber-200"
+                : "text-slate-600 hover:text-slate-900 dark:text-amber-100/60 dark:hover:text-white"
+                }`}
             >
               <SlidersHorizontal className="h-4 w-4" />
             </button>
@@ -125,11 +123,10 @@ export default function Projects() {
               type="button"
               onClick={() => setViewMode("grid")}
               title="Grid View"
-              className={`flex h-8 w-8 items-center justify-center rounded-xl transition ${
-                viewMode === "grid"
-                  ? "bg-[#781834] text-white dark:bg-amber-500/20 dark:text-amber-200"
-                  : "text-slate-600 hover:text-slate-900 dark:text-amber-100/60 dark:hover:text-white"
-              }`}
+              className={`flex h-8 w-8 items-center justify-center rounded-xl transition ${viewMode === "grid"
+                ? "bg-[#781834] text-white dark:bg-amber-500/20 dark:text-amber-200"
+                : "text-slate-600 hover:text-slate-900 dark:text-amber-100/60 dark:hover:text-white"
+                }`}
             >
               <LayoutGrid className="h-4 w-4" />
             </button>
@@ -190,9 +187,8 @@ export default function Projects() {
                       key={i}
                       type="button"
                       onClick={() => setCurrentSlide(i)}
-                      className={`h-1.5 rounded-full transition-all ${
-                        currentSlide === i ? "w-6 bg-[#781834] dark:bg-amber-400" : "w-1.5 bg-slate-300 dark:bg-white/20 hover:bg-slate-400"
-                      }`}
+                      className={`h-1.5 rounded-full transition-all ${currentSlide === i ? "w-6 bg-[#781834] dark:bg-amber-400" : "w-1.5 bg-slate-300 dark:bg-white/20 hover:bg-slate-400"
+                        }`}
                     />
                   ))}
                 </div>

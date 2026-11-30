@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import FocusCard from "./FocusCard";
 import AchievementCard from "./AchievementCard";
-import { UserCheck, Globe, Clock, Terminal, Sparkles } from "lucide-react";
+import { UserCheck, Globe, Clock, Terminal, Sparkles, ShieldCheck } from "lucide-react";
 import TiltCard from "@/components/ui/TiltCard";
 
 const focusAreas = [
@@ -37,7 +38,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-24 lg:py-32 overflow-hidden w-full max-w-full"
+      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 lg:py-16 overflow-hidden w-full max-w-full"
     >
       {/* Background Soft Glow */}
       <div className="pointer-events-none absolute left-10 top-24 -z-10 h-80 w-80 rounded-full bg-gradient-to-tr from-rose-900/15 to-amber-600/10 blur-[150px]" />

@@ -138,7 +138,7 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-24 lg:py-32 overflow-hidden w-full max-w-full"
+      className="relative mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 lg:py-16 overflow-hidden w-full max-w-full"
     >
       {/* Background Soft Glow in Brand Colors */}
       <div className="pointer-events-none absolute right-16 top-16 -z-10 h-80 w-80 rounded-full bg-gradient-to-tr from-rose-900/15 via-amber-600/10 to-transparent blur-[150px]" />
@@ -244,9 +244,8 @@ export default function Certifications() {
 
                   {/* Title */}
                   <h3
-                    className={`mt-4 font-black tracking-tight text-slate-900 dark:text-white transition-colors duration-300 group-hover:text-[#781834] dark:group-hover:text-amber-200 ${
-                      isFeatured ? "text-xl sm:text-2xl lg:text-3xl" : "text-lg sm:text-xl"
-                    }`}
+                    className={`mt-4 font-black tracking-tight text-slate-900 dark:text-white transition-colors duration-300 group-hover:text-[#781834] dark:group-hover:text-amber-200 ${isFeatured ? "text-xl sm:text-2xl lg:text-3xl" : "text-lg sm:text-xl"
+                      }`}
                   >
                     {cert.title}
                   </h3>
